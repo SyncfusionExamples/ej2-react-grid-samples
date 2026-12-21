@@ -115,6 +115,11 @@ export async function initializeRetailSalesTable(): Promise<void> {
                 FROM read_parquet('retail_sales.parquet')
             `);
 
+            await connection.query(`
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_retail_transaction_id
+                ON retail_sales (TransactionID)
+            `);
+
             console.log('Retail sales table initialized successfully');
 
         } finally {
